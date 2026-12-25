@@ -353,6 +353,27 @@ a[data-icon="slides"]::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http
 
 .education-dates { font-size: 1.1rem; color: var(--text-dim);}
 
+/* ---------- Experience (reuses the education layout) ---------- */
+.experience-item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 18px; row-gap: 10px; max-width: 830px; }
+.experience-logo { background: #0e7c74; border-color: #0e7c74; padding: 8px; position: relative; top: 8px; }  /* logo is white, so it needs a coloured tile */
+.experience-dates { align-self: start; white-space: nowrap; font-size: 18.5px; line-height: 1.55; color: #008080; }  /* Teal */
+html[data-theme="dark"] .experience-dates { color: #2DD4BF; }  /* Turquoise */
+.experience-desc { grid-column: 2 / -1; margin: 0; font-size: 17px; color: var(--text-dim); text-wrap: pretty; }
+@media (max-width: 600px) {  /* phones: dates stay on the title line, at the right */
+    .education-item.experience-item { grid-template-columns: 52px minmax(0, 1fr); row-gap: 0; }
+    .experience-logo { top: 0; }
+    .experience-item .education-content, .experience-dates { grid-column: 2; grid-row: 1; }
+    .experience-dates { justify-self: end; }
+    .experience-desc { grid-column: 2; margin-top: 8px; }
+}
+@media (max-width: 374px) {  /* small phones: slightly smaller logo makes room for the dates */
+    .education-item.experience-item { grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; }
+    .experience-logo { flex-basis: 44px; width: 44px; height: 44px; padding: 7px; }
+}
+@media (max-width: 345px) {  /* very narrow phones: title fills its line, so dates use the company line */
+    .experience-dates { align-self: end; }
+}
+
 /* ---------- Awards / interests ---------- */
 .plain-list { margin: 0; padding-left: 20px; }
 .plain-list li { margin-bottom: 8px; }
