@@ -3,6 +3,12 @@
 
 <head>
     <meta charset="utf-8">
+    <script>
+        // Show the home page as "/" instead of "/index.html" or "/index".
+        if (location.protocol !== 'file:' && /\/index(\.html)?$/.test(location.pathname)) {
+            history.replaceState(null, '', location.pathname.replace(/index(\.html)?$/, '') + location.search + location.hash);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Abdul Basit: Computer Science graduate of LUMS">
     <title>Basit</title>
